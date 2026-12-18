@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SIGILFALL — Duel of the Three Lanes</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ======================= TITLE SCREEN ======================= -->
+  <section id="title-screen" class="screen">
+    <div class="title-stars" aria-hidden="true"></div>
+    <header class="title-head">
+      <div class="title-sigils" aria-hidden="true">
+        <span class="sigil-chip ember">◆</span>
+        <span class="sigil-chip tide">●</span>
+        <span class="sigil-chip thorn">▲</span>
+      </div>
+      <h1 class="game-logo">SIGIL<span>FALL</span></h1>
+      <p class="game-tagline">Duel of the Three Lanes — outplay the Archon of the Vale</p>
+    </header>
+
+    <div id="showcase" class="showcase" aria-label="Featured cards"></div>
+
+    <div class="title-panel">
+      <div class="difficulty-row" role="group" aria-label="Difficulty">
+        <button class="diff-btn" data-diff="novice">
+          <strong>Novice</strong><small>A gentle first duel</small>
+        </button>
+        <button class="diff-btn selected" data-diff="adept">
+          <strong>Adept</strong><small>A cunning opponent</small>
+        </button>
+        <button class="diff-btn" data-diff="archon">
+          <strong>Archon</strong><small>No mercy. Extra life.</small>
+        </button>
+      </div>
+      <button id="start-btn" class="start-btn">⚔&nbsp; Begin the Duel</button>
+      <p class="title-controls">
+        Mouse or keyboard: <kbd>1</kbd>–<kbd>6</kbd> pick a card ·
+        <kbd>←</kbd><kbd>→</kbd> choose lane · <kbd>Enter</kbd> play ·
+        <kbd>Space</kbd> end turn · <kbd>H</kbd> help · <kbd>M</kbd> mute
+      </p>
+    </div>
+
+    <aside class="howto-strip">
+      <div class="howto-item"><b>◆ Match the sigil</b><span>Play a card in its own lane for +1 power.</span></div>
+      <div class="howto-item"><b>⚡ Spend energy</b><span>Energy refills and grows each turn, up to 6.</span></div>
+      <div class="howto-item"><b>♥ Break through</b><span>An empty opposing lane lets your card strike the hero.</span></div>
+      <div class="howto-item"><b>✦ Complete the Triad</b><span>Fill all three lanes: every ally gains +1 power.</span></div>
+    </aside>
+  </section>
+
+  <!-- ======================= GAME SCREEN ======================= -->
+  <section id="game-screen" class="screen hidden">
+    <div id="board-wrap">
+      <div id="opponent-bar" class="hero-bar opponent"></div>
+      <div id="lanes" aria-label="Three lanes of battle"></div>
+      <div id="player-bar" class="hero-bar player"></div>
+      <div id="hand-row">
+        <div id="hand" aria-label="Your hand"></div>
+      </div>
+    </div>
+
+    <aside id="sidebar">
+      <div id="turn-banner">Your turn</div>
+      <div id="objective">Reduce the Archon to 0 ♥ before your own lantern fades.</div>
+      <div id="selected-info">Select a card in your hand, then click a glowing lane.</div>
+      <button id="end-turn-btn" class="end-turn-btn">End Turn&nbsp; ⏎</button>
+      <div class="side-buttons">
+        <button id="help-btn" class="small-btn">? Help</button>
+        <button id="sound-btn" class="small-btn">♪ Sound on</button>
+        <button id="restart-btn" class="small-btn">↻ Restart</button>
+      </div>
+      <h2 class="log-title">Battle log</h2>
+      <ol id="battle-log" aria-live="polite"></ol>
+      <div id="score-strip"></div>
+    </aside>
+  </section>
+
+  <!-- ======================= END SCREEN ======================= -->
+  <section id="end-screen" class="screen hidden">
+    <div class="end-card">
+      <div id="end-emblem">✦</div>
+      <h2 id="end-title">Victory</h2>
+      <p id="end-flavor">The three sigils bow to you.</p>
+      <div id="end-stats"></div>
+      <div class="end-buttons">
+        <button id="rematch-btn" class="start-btn">↻&nbsp; Rematch</button>
+        <button id="menu-btn" class="small-btn big">Title screen</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= HELP OVERLAY ======================= -->
+  <div id="help-overlay" class="hidden" role="dialog" aria-label="How to play">
+    <div class="help-card">
+      <h2>How to play Sigilfall</h2>
+      <ul>
+        <li><b>Goal.</b> Reduce the opposing hero from 24 ♥ to 0. If your deck runs dry, each draw burns you for growing damage.</li>
+        <li><b>Energy.</b> You start with 1 ⚡; your maximum grows by 1 each of your turns (to 6) and refills fully.</li>
+        <li><b>Lanes.</b> Three lanes — <span class="ember-text">◆ Ember</span>, <span class="tide-text">● Tide</span>, <span class="thorn-text">▲ Thorn</span>. One card per lane on each side. A card played in its matching lane gains <b>+1 power</b> (shown in gold).</li>
+        <li><b>Combat.</b> When you end your turn, each of your ready cards strikes across its lane: it wounds the opposing card, or the hero if that lane is empty. Cards normally wait a turn before striking — <b>Swift</b> cards strike at once.</li>
+        <li><b>Triad.</b> While all three of your lanes are filled, every ally has +1 power.</li>
+        <li><b>Abilities.</b> <b>Shield</b> blocks the first wound. <b>Pierce</b> sends excess damage to the hero. <b>Mend</b> heals your hero when played. <b>Insight</b> draws a card when played. <b>Thorns</b> wounds attackers back. <b>Venom</b> destroys any card it wounds.</li>
+        <li><b>Keys.</b> 1–6 select, ←/→ lane, Enter play, Space end turn, H help, M mute, Esc close.</li>
+      </ul>
+      <button id="help-close" class="start-btn">Back to the duel</button>
+    </div>
+  </div>
+
+  <div id="banner" class="hidden"></div>
+  <div id="fx-layer" aria-hidden="true"></div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
